@@ -2,19 +2,19 @@ import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
-  avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
+  firstName: "Yagmur",
+  lastName: "Coban",
+  name: `Yagmur Coban`,
+  role: "CS Student & Aspiring AI Engineer",
+  avatar: "/images/Yagmur_Coban_Foto.JPG",
+  email: "asiacoban@gmail.com",
+  location: "Europe/Vienna", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  languages: ["English", "German", "Turkish"], // optional: Leave the array empty if you don't want to display languages
   locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
 };
 
 const newsletter: Newsletter = {
-  display: true,
+  display: false, // set to true to display the newsletter section
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
   description: <>My weekly newsletter about creativity and engineering</>,
 };
@@ -26,25 +26,13 @@ const social: Social = [
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
+    link: "https://github.com/rainyyac",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
-    essential: true,
-  },
-  {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
-  },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    link: "https://www.linkedin.com/in/ya%C4%9Fmur-%C3%A7oban-563610201/",
     essential: true,
   },
   {
@@ -61,15 +49,15 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  headline: <>Building my skills one line of code at a time</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
+        <strong className="ml-4">Home</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
-          Featured work
+          Projects
         </Text>
       </Row>
     ),
@@ -77,8 +65,10 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
-      <Text as="span" size="xl" weight="strong">ONCE UI</Text>, where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+      I'm {person.firstName}, a {person.role.toLowerCase()} studying at{" "}
+      <Text as="span" size="xl" weight="strong">TU Wien</Text>, 
+      learning the fundamentals of computer science and AI. <br /> After hours, 
+      I explore new tech and try to build my own side projects.
     </>
   ),
 };
@@ -96,7 +86,7 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: true,
+    display: false, // set to true to display the calendar section
     link: "https://cal.com",
   },
   intro: {
@@ -104,9 +94,12 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based {person.role.toLowerCase()} with a passion for transforming complex challenges
-        into simple, elegant design solutions. Their work spans digital interfaces, interactive
-        experiences, and the convergence of design and technology.
+        {person.firstName} is a Computer Science student at TU Wien, 
+        specializing in Artificial Intelligence and Machine Learning. 
+        With a strong technical foundation in Java, Python, Generative AI, deep learning, machine learning
+        and software engineering, she is passionate about building intelligent systems. 
+        As a former national athlete, she brings high stress tolerance, analytical thinking, 
+        and a relentless drive for problem-solving to every technical challenge.
       </>
     ),
   },
@@ -115,41 +108,40 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "IdealData",
+        timeframe: "July 2026",
+        role: "AI & Chatbot Development Intern",
         achievements: [
           <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
+            Engineered an intelligent Chrome extension acting as an interactive AI assistant for the financial platform Idealweb.
           </>,
           <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
+            Integrated the Gemini 2.0 Flash LLM alongside JavaScript-based DOM-Injection for real-time natural language processing.
           </>,
+          <>
+            Designed a hybrid system featuring an automated Action Mode for web events and a Chat Mode for complex user queries.
+          </>
         ],
         images: [
           // optional: leave the array empty if you don't want to display images
           {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
+            src: "/images/projects/project-01/idealweb.jpeg",
+            alt: "AI Chatbot for Idealweb",
             width: 16,
             height: 9,
           },
         ],
       },
       {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
+        company: "OMV GAS",
+        timeframe: "September 2022",
+        role: "Finance Intern",
         achievements: [
           <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
+            Completed a comprehensive rotation program focused on data analysis, budgeting, and process monitoring.
           </>,
           <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
+            Leveraged analytical skills to support financial workflows and cross-departmental operations.
           </>,
         ],
         images: [],
@@ -161,74 +153,99 @@ const about: About = {
     title: "Studies",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
+        name: "TU Wien | MSc. Logic and AI",
+        description: <>Upcoming Master's program starting October 2026, deepening my expertise in formal logic and advanced AI systems.</>,
       },
       {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "TU Wien | BSc. Computer Science",
+        description: <>Specialized in Artificial Intelligence & Machine Learning. Currently completing my thesis on Neurosymbolic AI and logical rule extraction using CLIP models.</>,
+      },
+      {
+        name: "St. Georgs-Kolleg HAK | Istanbul",
+        description: <>Matura (graduated with distinction). Focus on International Business Administration and Economics.</>,
       },
     ],
   },
   technical: {
     display: true, // set to false to hide this section
-    title: "Technical skills",
+    title: "Technical Skills & Focus Areas",
     skills: [
       {
-        title: "Figma",
+        title: "AI, Machine Learning & NLP",
         description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
+          <>Developed reproducible NLP pipelines, experimented with parameter-efficient fine-tuning (LoRA), and built generative AI applications using LLMs like Gemini 2.0 Flash.</>
+        ),
+        tags: [
+          {
+            name: "Python",
+            icon: "python",
+          },
+          {
+            name: "Machine Learning",
+            icon: "cpu", 
+          },
+          {
+            name: "Generative AI",
+            icon: "sparkles",
+          },
+        ],
+        // optional: leave the array empty if you don't want to display images
+        images: [],
+      },
+      {
+        title: "Software Eng. & Search Architectures",
+        description: (
+          <>
+          Built an end-to-end search engine with Python and Elasticsearch for 25,000+ records, and developed scalable audio-fingerprinting systems.
+          </>
+        ),
+        tags: [
+          {
+            name: "Java",
+            icon: "java",
+          },
+          {
+            name: "JavaScript",
+            icon: "javascript",
+          },
+          {
+            name: "Elasticsearch",
+            icon: "database",
+          },
+          {
+            name: "REST APIs",
+            icon: "network",
+          },
+        ],
+        // optional: leave the array empty if you don't want to display images
+        images: [],
+      },
+      {
+        title: "Full-Stack Development & UX/UI",
+        description: (
+          <>
+            Developed a complete e-commerce platform (ArtMart) featuring live collaboration. Structured the web architecture and conducted end-to-end UX/UI research with interactive Figma prototyping.
+          </>
         ),
         tags: [
           {
             name: "Figma",
             icon: "figma",
           },
-        ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
           {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
+            name: "HTML/CSS",
+            icon: "html",
           },
           {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
+            name: "JSON",
+            icon: "code",
+          },
+          {
+            name: "UX/UI Design",
+            icon: "design",
           },
         ],
-      },
-      {
-        title: "Next.js",
-        description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
-        ),
-        tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
-            name: "Next.js",
-            icon: "nextjs",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
-        ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [], // Left empty
       },
     ],
   },

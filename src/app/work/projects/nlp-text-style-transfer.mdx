@@ -1,0 +1,38 @@
+---
+title: "Deep Learning: Text Style Transfer Pipeline"
+publishedAt: "2025-06-01"
+summary: "Built a reproducible NLP pipeline to convert informal text to formal language using BART and Parameter-Efficient Fine-Tuning (LoRA)."
+images: []
+link: ""
+---
+
+## Overview
+
+This ambitious deep learning project focuses on an advanced area of Natural Language Processing (NLP). I developed a fully reproducible pipeline for text style transfer. The core objective was the automated conversion of informal text into formal language while strictly preserving the semantic meaning of the original sentences.
+
+## Key Features
+
+- **Model Optimization:** Selected the pre-trained BART architecture and utilized Parameter-Efficient Fine-Tuning (PEFT) via Low-Rank Adaptation (LoRA) to drastically reduce hardware constraints.
+- **Custom Framework:** Independently implemented a Delete-Retrieve-Generate (DRG) framework.
+- **Data Pipeline:** Set up comprehensive data preprocessing for the GYAFC dataset.
+- **Rigorous Evaluation:** Systematically evaluated the model using complex metrics including BLEU, BERTScore, and a custom RoBERTa-based Formality Ranker.
+
+## Technologies Used
+
+- **Python & PyTorch**
+- **BART & RoBERTa Models**
+- **LoRA (Low-Rank Adaptation)**
+- **NLP Evaluation Metrics (BLEU, BERTScore)**
+
+## Challenges and Learnings
+
+The biggest challenge was performing fine-tuning on a large language model with limited computational resources. Applying LoRA allowed for highly optimized, resource-efficient training without sacrificing performance. Additionally, maintaining strict semantic consistency during the style transfer required careful tuning of the DRG framework.
+
+---
+
+### Read the Full Research
+
+Want to dive deeper into the architecture and metrics? 
+You can read my complete academic report here:
+
+[Read the Deep Learning Text Style Transfer Report (PDF)](/documents/DeepLearning_Project18.pdf)
