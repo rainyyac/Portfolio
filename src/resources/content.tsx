@@ -51,7 +51,7 @@ const home: Home = {
   description: `Portfolio website showcasing my work as a ${person.role}`,
   headline: <>Building my skills one line of code at a time</>,
   featured: {
-    display: true,
+    display: false,
     title: (
       <Row gap="12" vertical="center">
         <strong className="ml-4">Home</strong>{" "}
@@ -113,23 +113,29 @@ const about: About = {
         role: "AI & Chatbot Development Intern",
         achievements: [
           <>
-            Engineered an intelligent Chrome extension acting as an interactive AI assistant for the financial platform Idealweb.
+            Developed a full-stack AI financial assistant that enables users to query financial data using natural language instead of manually navigating APIs.
           </>,
           <>
-            Integrated the Gemini 2.0 Flash LLM alongside JavaScript-based DOM-Injection for real-time natural language processing.
+            Implemented embedding-based semantic search to automatically identify the most relevant financial API endpoint and retrieve live data.
           </>,
           <>
-            Designed a hybrid system featuring an automated Action Mode for web events and a Chat Mode for complex user queries.
+            Built a React & TypeScript frontend with interactive charts, chat history, and a FastAPI backend integrating LLMs for conversational responses.
           </>
         ],
         images: [
           // optional: leave the array empty if you don't want to display images
           {
-            src: "/images/projects/project-01/idealweb.jpeg",
-            alt: "AI Chatbot for Idealweb",
+            src: "/images/projects/ai-chatbot/chat/homepage_visible_light_wide.png",
+            alt: "AI Chatbot Homepage",
             width: 16,
             height: 9,
           },
+          {
+            src: "/images/projects/ai-chatbot/chat/chat_light.png",
+            alt: "AI Chatbot Dark Mode",
+            width: 16,
+            height: 9,
+          }
         ],
       },
       {
@@ -153,7 +159,7 @@ const about: About = {
     title: "Studies",
     institutions: [
       {
-        name: "TU Wien | MSc. Logic and AI",
+        name: "TU Wien | MSc. Logics and AI",
         description: <>Upcoming Master's program starting October 2026, deepening my expertise in formal logic and advanced AI systems.</>,
       },
       {

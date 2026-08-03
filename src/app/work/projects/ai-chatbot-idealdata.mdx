@@ -1,30 +1,73 @@
 ---
-title: "AI & Chatbot Development for FinTech (Idealweb)"
-publishedAt: "2026-07-01"
-summary: "Developed an intelligent Chrome extension acting as an interactive AI assistant with DOM-injection and Gemini 2.0 Flash integration."
-images: 
-  - "/images/projects/project-01/idealweb.jpeg"
-link: ""
+title: "TCMB Financial Data AI Assistant"
+publishedAt: "2026-08-01"
+summary: "Developed an intelligent, modular, RAG-powered financial assistant with a multi-LLM architecture and semantic search to analyze Turkish Central Bank data."
+images:
+link: "https://github.com/rainyyac/financial-ai-assistant"
 ---
+## Project Demo
+
+{/* This acts exactly like the built-in carousel, but supports your custom videos! */}
+<div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '16px', scrollSnapType: 'x mandatory' }}>
+  <div style={{ minWidth: '90%', scrollSnapAlign: 'center' }}>
+    <HoverVideo src="/images/projects/ai-chatbot/videos/dark_mode_wide_video.mp4" />
+  </div>
+  <div style={{ minWidth: '90%', scrollSnapAlign: 'center' }}>
+    <HoverVideo src="/images/projects/ai-chatbot/videos/dark_mode_search.mp4" />
+  </div>
+  <div style={{ minWidth: '90%', scrollSnapAlign: 'center' }}>
+    <HoverVideo src="/images/projects/ai-chatbot/videos/light_mode_wide.mp4" />
+  </div>
+</div>
 
 ## Overview
 
-During my internship at Idealdata, I independently developed a highly complex, intelligent Chrome extension for the FinTech platform "Idealweb". The extension serves as an interactive AI assistant for the company's entire product portfolio, bringing generative real-time AI directly into a productive web environment.
+I developed an intelligent, modular, RAG-powered financial assistant that dynamically queries and analyzes Central Bank of the Republic of Türkiye (TCMB) financial data through the IdealData API. The project combines Retrieval-Augmented Generation (RAG), semantic search, and a multi-LLM architecture to transform natural language questions into precise financial API requests and deliver clear, contextual answers.
+
 
 ## Key Features
 
-- **Hybrid AI System:** Designed the core architecture featuring two distinct modes: an "Action Mode" and a "Chat Mode".
-- **Action Mode:** Enables the automated execution of specific web events, such as precisely navigating to stock prices on the platform.
-- **Chat Mode:** Intelligently processes complex, free-form user queries in real-time.
-- **DOM-Injection:** Utilized advanced JavaScript methods for direct DOM-injection into the live website to interact with the UI seamlessly.
+- **Multi-LLM Architecture:** Implemented a Factory Pattern for seamless model switching between Anthropic Claude, Google Gemini, and Local Qwen (via LM Studio), requiring zero code changes when swapping providers.
+- **Semantic API Routing (RAG):** Utilized HuggingFace Sentence Transformers (`intfloat/multilingual-e5-base`) to dynamically find the most relevant API endpoints using cosine similarity.
+- **Context-Aware Conversations:** Engineered a Query Reformulator that maintains chat history and dynamically rewrites ambiguous follow-up questions into explicit, standalone search queries for the Vector DB.
+- **Clean, Modular Full-Stack Design:** Built with a strict separation of concerns across embeddings, search, LLM providers, and API services, powered by a FastAPI backend and a responsive React frontend.
 
 ## Technologies Used
 
-- **JavaScript / DOM Manipulation**
-- **Gemini 2.0 Flash LLM**
-- **Chrome Extension API**
-- **Prompt Engineering**
+- **Backend & Frontend:** Python 3.8+, FastAPI, Uvicorn, React, Node.js
+- **AI & Machine Learning:** Anthropic Claude, Google Gemini, Qwen (LM Studio)
+- **Embeddings & Search:** HuggingFace Sentence Transformers, Vector DB, Cosine Similarity
+- **Architecture Concepts:** RAG Pipeline, Factory Pattern, Semantic Routing
 
-## Outcome
+## The RAG Pipeline Workflow
 
-This project successfully demonstrated the ability to integrate state-of-the-art Generative AI directly into a live financial application. It significantly enhanced the user experience by providing an intelligent assistant capable of both executing commands and answering complex financial queries autonomously.
+The core of the assistant relies on a robust multi-step pipeline: 
+1. **Context Analysis:** The Query Reformulator analyzes chat history and rewrites the user's input into a standalone search query.
+2. **Semantic Search:** The query is embedded using `multilingual-e5-base` to retrieve the most relevant API documentation via cosine similarity.
+3. **Generation:** The selected LLM uses the retrieved context to generate the exact API parameters required.
+4. **Execution:** The assistant queries the live IdealData API and translates the raw financial data back into a natural language response.
+
+## Light Mode Interface
+![Chat Light Version](/images/projects/ai-chatbot/chat/chat_light.png)
+
+## Dark Mode Interface
+![Chat Dark Version](/images/projects/ai-chatbot/chat/dark_chat.png)
+
+## Mobile View
+
+{/* Added maxWidth and margin auto to prevent massive stretching on desktop */}
+<Row gap="16" fillWidth style={{ maxWidth: '800px', margin: '0 auto' }}>
+  <Column>
+    <img src="/images/projects/ai-chatbot/mobil/mobil_chat_dark.png" alt="Mobile Dark" style={{ width: '100%', borderRadius: '12px' }} />
+  </Column>
+  <Column>
+    <img src="/images/projects/ai-chatbot/mobil/mobil_chat_light.png" alt="Mobile Light" style={{ width: '100%', borderRadius: '12px' }} />
+  </Column>
+  <Column>
+    <img src="/images/projects/ai-chatbot/mobil/mobil_sidebar_light.png" alt="Mobile Sidebar" style={{ width: '100%', borderRadius: '12px' }} />
+  </Column>
+</Row>
+
+## Additional Desktop Views
+![Homepage Visible Dark](/images/projects/ai-chatbot/chat/homepage_visible_dark.png)
+![Homepage Visible Light Wide](/images/projects/ai-chatbot/chat/homepage_visible_light_wide.png)

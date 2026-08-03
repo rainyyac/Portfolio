@@ -9,6 +9,7 @@ import {
   SmartLink,
   Text,
 } from "@once-ui-system/core";
+import HoverVideo from '@/components/HoverVideo';
 
 interface ProjectCardProps {
   href: string;
@@ -30,15 +31,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   avatars,
   link,
 }) => {
+  const primaryMedia = images?.[0];
+  const isVideo = primaryMedia?.endsWith('.mp4');
   return (
     <Column fillWidth gap="m">
-      <Carousel
-        sizes="(max-width: 960px) 100vw, 960px"
-        items={images.map((image) => ({
-          slide: image,
-          alt: title,
-        }))}
-      />
+      {isVideo ? (
+        <HoverVideo src={primaryMedia} />
+      ) : (
+        <Carousel
+          sizes="(max-width: 960px) 100vw, 960px"
+          items={images.map((image) => ({
+            slide: image,
+            alt: title,
+          }))}
+        />
+      )}
+
       <Flex
         s={{ direction: "column" }}
         fillWidth
