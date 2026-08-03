@@ -41,6 +41,18 @@ const social: Social = [
     link: `mailto:${person.email}`,
     essential: true,
   },
+  {
+    name: "Lebenslauf",
+    icon: "cv",
+    link: "/documents/yagmur_coban_lebenslauf.pdf",
+    essential: true,
+  },
+  {
+    name: "CV",
+    icon: "cv",
+    link: "/documents/yagmur_coban_cv.pdf",
+    essential: true,
+  }
 ];
 
 const home: Home = {
